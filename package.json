@@ -1,0 +1,12 @@
+{
+  "name": "visa-bulletin-fetcher",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-visa-bulletin.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.54.1"
+  }
+}
