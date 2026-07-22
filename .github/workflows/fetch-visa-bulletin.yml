@@ -11,7 +11,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -20,16 +20,14 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: npm
+          node-version: '24'
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Fetch Visa Bulletin
+      - name: Fetch Visa Bulletin PDFs
         run: npm run fetch
 
       - name: Upload debug files when fetch fails

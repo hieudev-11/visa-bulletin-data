@@ -1,15 +1,9 @@
-# Visa Bulletin GitHub Fetcher
+# Visa Bulletin PDF fetcher
 
-This repository runs Playwright on GitHub Actions and writes parsed Visa Bulletin data to `data/YYYY-MM.json`.
+GitHub Actions downloads the official Department of State Visa Bulletin PDF, extracts the family-sponsored tables with `pdftotext`, and writes JSON files to `data/`.
 
-## Setup
+## Run
 
-1. Create a new GitHub repository.
-2. Upload all files in this folder to the repository root.
-3. Open **Actions** → **Fetch Visa Bulletin** → **Run workflow**.
-4. After a successful run, confirm that `data/YYYY-MM.json` exists.
-5. Use this raw base URL in WordPress:
+Open **Actions → Fetch Visa Bulletin → Run workflow**.
 
-   `https://raw.githubusercontent.com/OWNER/REPOSITORY/main/data`
-
-The workflow runs once per day and can also be started manually.
+The workflow checks the previous month, current month, next month, and the month after that. Missing future PDFs are skipped.
